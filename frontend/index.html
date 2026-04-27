@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autobidding Diagnostic Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">Autobidding Diagnostic Assistant</div>
+      <button id="scan-btn">Run Scan</button>
+      <button id="reset-btn" title="Re-seed DB and clear all in-memory state for a fresh demo">Reset</button>
+      <span id="status" class="status"></span>
+    </header>
+
+    <aside class="campaigns" id="campaigns-panel">
+      <h2>Campaigns</h2>
+      <ul id="campaigns-list"></ul>
+    </aside>
+
+    <main class="center">
+      <section class="snapshots" id="snapshots-panel">
+        <h2>Snapshots</h2>
+        <div id="snapshots-feed" class="feed"></div>
+      </section>
+
+      <section class="chat" id="chat-panel">
+        <h2>
+          Chat
+          <span id="chat-context" class="muted"></span>
+        </h2>
+        <div id="chat-log" class="chat-log"></div>
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Click a snapshot's Discuss button to start chatting…"
+            disabled
+            autocomplete="off"
+          />
+          <button id="chat-send" type="submit" disabled>Send</button>
+        </form>
+      </section>
+    </main>
+
+    <aside class="trajectory" id="trajectory-panel">
+      <h2>
+        Trajectory
+        <span id="trajectory-id" class="muted"></span>
+      </h2>
+      <div id="trajectory-list" class="trajectory-list"></div>
+    </aside>
+
+    <dialog id="confirm-dialog">
+      <form method="dialog" class="confirm">
+        <h3 id="confirm-title">Apply fix?</h3>
+        <pre id="confirm-body"></pre>
+        <menu>
+          <button value="cancel">Cancel</button>
+          <button value="confirm" class="primary">Apply</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
